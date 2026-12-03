@@ -91,7 +91,7 @@ customElements.define('tv-panel', TvPanel);
 ```yaml
 panel_custom:
   - name: tv-dashboard
-    sidebar_title: 今日看板
+    sidebar_title: 智能看板
     sidebar_icon: mdi:television
     url_path: tv-dashboard
     module_url: /local/tv-panel.js

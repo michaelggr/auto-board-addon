@@ -1,5 +1,5 @@
 name: auto-board
-version: 0.2.2
+version: 0.2.3
 slug: auto_board
 description: 米家极客版 + Home Assistant 双源自动化看板，含电视端「今日看板」（滴答任务、设备建议、每日推荐歌曲）
 arch:
@@ -17,7 +17,7 @@ ports_description:
   3423/tcp: 看板网页端口（主看板与 /tv 电视看板）
 webui: http://[HOST]:[PORT:3423]
 panel_icon: mdi:home-automation
-panel_title: auto-board
+panel_title: 智能看板
 options:
   gateway_url: ""
   board_token: ""

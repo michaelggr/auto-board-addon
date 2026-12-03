@@ -18,6 +18,11 @@ if [ -n "${GATEWAY_URL}" ]; then
   export GATEWAY_URL
 fi
 
+# 极客版云端自动登录：把粘贴的授权 JSON 落到 /data，应用会每 60s 自动取码并重连
+node -e "const fs=require('fs');try{const o=require('/data/options.json');const s=String(o.mijia_auth_json||'').trim();if(s){fs.writeFileSync('/data/mijia-auth.json',s);console.log('[run] 已写入 mijia-auth.json')}}catch(e){console.log('[run] 写入授权文件失败: '+e.message)}"
+export MIJIA_AUTH_FILE="/data/mijia-auth.json"
+export_if_set mijia_gateway_did MIJIA_GATEWAY_DID
+
 # 看板令牌：填了就固定，留空则由应用每次启动随机生成并打印到日志
 BOARD_TOKEN="$(read_option board_token)"
 if [ -n "${BOARD_TOKEN}" ]; then

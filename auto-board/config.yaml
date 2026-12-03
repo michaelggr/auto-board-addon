@@ -1,5 +1,5 @@
 name: auto-board
-version: 0.2.1
+version: 0.2.2
 slug: auto_board
 description: 米家极客版 + Home Assistant 双源自动化看板，含电视端「今日看板」（滴答任务、设备建议、每日推荐歌曲）
 arch:
@@ -23,6 +23,9 @@ options:
   board_token: ""
   ha_url: ""
   ha_token: ""
+  # 极客版云端自动登录：粘贴一次扫码授权得到的 mijia-auth.json 内容即可免输码
+  mijia_auth_json: ""
+  mijia_gateway_did: "1184711570"
   # ===== 电视看板 /tv =====
   tv_token: ""
   tv_refresh_sec: 60
@@ -47,6 +50,8 @@ schema:
   board_token: str?
   ha_url: str?
   ha_token: str?
+  mijia_auth_json: str?
+  mijia_gateway_did: str?
   tv_token: password?
   tv_refresh_sec: int(15,600)?
   ticktick_token: password?

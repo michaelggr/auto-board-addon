@@ -1,5 +1,5 @@
 name: auto-board
-version: 0.3.1
+version: 0.3.2
 slug: auto_board
 description: 米家极客版 + Home Assistant 双源自动化看板，含电视端「智能看板」（滴答任务、设备建议、每日推荐歌曲）
 arch:
@@ -18,7 +18,7 @@ ports_description:
 webui: http://[HOST]:[PORT:3423]
 panel_icon: mdi:home-automation
 panel_title: 智能看板
-# 其余配置已移到应用内 /settings 页面（扫码授权、滴答 OAuth、Last.fm、音乐库、播放、令牌），
+# 其余配置已移到应用内 /settings 页面（扫码授权、滴答 OAuth、音乐库、播放、令牌），
 # 这里只保留主看板令牌作为兜底
 options:
   board_token: ""

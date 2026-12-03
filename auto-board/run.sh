@@ -16,7 +16,7 @@ fi
 export HA_URL="http://supervisor/core"
 export HA_TOKEN="${SUPERVISOR_TOKEN}"
 
-# 其余配置（米家授权、滴答、Last.fm、音乐库、播放、电视令牌）统一在应用内 /settings 页面完成，
+# 其余配置（米家授权、滴答、音乐库、播放、电视令牌）统一在应用内 /settings 页面完成，
 # 保存在 /data/auto-board.db 的 kv 表里，随 HA 快照一起备份。
 export DB_PATH="/data/auto-board.db"
 export TZ="Asia/Shanghai"

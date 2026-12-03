@@ -1,5 +1,5 @@
 name: auto-board
-version: 0.2.4
+version: 0.3.0
 slug: auto_board
 description: 米家极客版 + Home Assistant 双源自动化看板，含电视端「智能看板」（滴答任务、设备建议、每日推荐歌曲）
 arch:
@@ -14,42 +14,13 @@ init: false
 ports:
   3423/tcp: 3423
 ports_description:
-  3423/tcp: 看板网页端口（主看板与 /tv 电视看板）
+  3423/tcp: 看板网页端口（主看板、/tv 电视看板、/settings 设置）
 webui: http://[HOST]:[PORT:3423]
 panel_icon: mdi:home-automation
 panel_title: 智能看板
-# 只保留「必须手动提供」的项；网关地址、登录码、HA 地址、默认参数都由应用自动处理
+# 其余配置已移到应用内 /settings 页面（扫码授权、滴答 OAuth、Last.fm、音乐库、播放、令牌），
+# 这里只保留主看板令牌作为兜底
 options:
-  # 米家云端扫码授权得到的 mijia-auth.json 内容：粘贴一次，之后自动取码并自动发现网关
-  mijia_auth_json: ""
-  # 主看板访问令牌；不设则每次启动随机生成，需从日志复制
   board_token: ""
-  # 电视看板只读令牌；不设则局域网内免鉴权
-  tv_token: ""
-  # 滴答清单开放平台 access token（今日任务）
-  ticktick_token: ""
-  # Last.fm：两项都填才启用每日推荐歌曲
-  lastfm_api_key: ""
-  lastfm_user: ""
-  # 极空间 Navidrome 本地音乐库：三项都填才启用
-  navidrome_url: ""
-  navidrome_user: ""
-  navidrome_password: ""
-  # 播放：填了音箱实体才显示播放按钮
-  speaker_entity: ""
-  speaker_service: media_player.play_media
-  # 音箱访问应用的内网地址，电视经 HA 面板内嵌打开时必须填
-  public_base_url: ""
 schema:
-  mijia_auth_json: str?
   board_token: str?
-  tv_token: password?
-  ticktick_token: password?
-  lastfm_api_key: password?
-  lastfm_user: str?
-  navidrome_url: str?
-  navidrome_user: str?
-  navidrome_password: password?
-  speaker_entity: str?
-  speaker_service: str?
-  public_base_url: str?

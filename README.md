@@ -20,36 +20,36 @@
 1. HA → **设置 → 应用 → 应用商店** → 右上角「⋮」→ **仓库**
 2. 填入：`https://github.com/michaelggr/auto-board-addon` → 添加
 3. 回到商店列表，找到 **auto-board** → 安装
-4. 打开「配置」页填写需要的项（见下表），保存后启动
-5. 点「打开 Web UI」访问主看板；电视访问 `http://<HA所在机器IP>:3423/tv`
+4. 启动应用，点「打开 Web UI」进入主看板
+5. 点顶部「设置」，在页面内完成米家扫码授权、滴答授权等配置（保存后立即生效）
 
-## 配置项
+## 配置方式
 
-### 基础
+除 `board_token` 外，所有配置都在应用内「设置」页完成（`http://<HA机器IP>:3423/settings`），保存在 `/data/auto-board.db`，随 HA 快照一起备份。
+
+| 设置卡片 | 操作 |
+| --- | --- |
+| 米家账号 | 点「扫码授权」，用米家 App 扫码，自动生成授权文件并让极客版会话重连 |
+| 滴答清单 | 在滴答开放平台创建应用，填 Client ID / Secret 后点授权，回调自动保存令牌 |
+| Last.fm | 跳转官网创建 API Key，回来粘贴并测试连接 |
+| 极空间音乐库 | 填 Navidrome 地址 / 账号，可先测试再保存 |
+| 播放 | 填音箱实体、HA 播放服务、应用对外地址 |
+| 访问令牌 | 可修改主看板令牌和电视看板令牌 |
+
+滴答授权需要把设置页显示的回调地址登记到滴答开放平台；通过 HA 面板内嵌打开 `/tv` 时，先填好「播放」卡片里的应用对外地址。
+
+HA 配置页只保留一个可选项：
 
 | 配置项 | 说明 |
 | --- | --- |
-| `mijia_auth_json` | 扫码授权得到的 `mijia-auth.json` 内容，粘贴一次即可 |
-| `board_token` | 主看板访问令牌；不设则每次启动随机生成，需从日志复制 |
-| `tv_token` | 电视看板只读令牌；不设则局域网内免鉴权 |
-| `ticktick_token` | 滴答清单开放平台 access token（今日任务） |
-| `lastfm_api_key` / `lastfm_user` | Last.fm 每日推荐，两项都填才启用 |
-| `navidrome_url` / `navidrome_user` / `navidrome_password` | 极空间 Navidrome 本地音乐库 |
-| `speaker_entity` | 播放用的 HA 音箱实体；留空则不显示播放按钮 |
-| `speaker_service` | HA 播放服务，默认 `media_player.play_media`；小爱可改 `xiaomi_miot.play_url` |
-| `public_base_url` | 音箱访问应用的内网地址，电视经 HA 面板内嵌打开时必填 |
+| `board_token` | 主看板令牌兜底；不填则每次启动随机生成，需从日志复制 |
 
-以下项由应用自动处理，不再出现在配置页：
-
-- **网关地址**：云端 `miIO.get_autowebconfig_url` 自动发现
-- **登录码**：每 60 秒自动取码重连，无需手动输入
-- **HA 地址与令牌**：由 Supervisor 自动注入
-- 其余默认值：刷新间隔 60s、Last.fm/iTunes 官方地址、B 站音源开启、Navidrome 转码 `mp3`、网关 DID。配置 `mijia_auth_json` 后自动登录才会生效；取码失败时仍可在看板黄条手动输码兜底。
+网关地址、登录码、HA 地址与令牌、刷新间隔、官方接口地址、B 站音源、转码格式等均由应用自动处理。
 
 ## 电视端使用
 
 - 电视浏览器打开 `http://<HA所在机器IP>:3423/tv`，建议设为电视浏览器主页
-- 配置 `tv_token` 时，首次访问用 `http://<IP>:3423/tv?token=xxx`，之后浏览器会记住
+- 配置 `tv_token` 时（在设置页填写），首次访问用 `http://<IP>:3423/tv?token=xxx`，之后浏览器会记住
 - 电视开机自启：在米家或 HA 做「早上定时 / 人体传感器 → 电视开机」自动化
 - 播放按钮会把歌曲推到 `speaker_entity`；通过 HA 面板内嵌打开 `/tv` 时，**务必配置 `public_base_url`**，否则音箱拿到的代理地址不可达
 

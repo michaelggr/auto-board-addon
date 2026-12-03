@@ -3,7 +3,14 @@ set -e
 
 # 从 add-on 配置读取可选项（/data/options.json 由 Supervisor 生成）
 read_option() {
-  node -e "try{console.log(require('/data/options.json')['$1']||'')}catch(e){console.log('')}"
+  node -e "try{const v=require('/data/options.json')['$1'];process.stdout.write(v===undefined||v===null?'':String(v))}catch(e){process.stdout.write('')}"
+}
+
+# 只有非空才导出，避免空字符串覆盖代码里的默认值
+export_if_set() {
+  local v
+  v="$(read_option "$1")"
+  if [ -n "$v" ]; then export "$2=$v"; fi
 }
 
 GATEWAY_URL="$(read_option gateway_url)"
@@ -28,6 +35,30 @@ else
   export HA_URL="http://supervisor/core"
   export HA_TOKEN="${SUPERVISOR_TOKEN}"
 fi
+
+# ===== 电视看板 /tv =====
+export_if_set tv_token TV_TOKEN
+export_if_set tv_refresh_sec TV_REFRESH_SEC
+export_if_set ticktick_token TICKTICK_TOKEN
+
+# ===== 音乐与播放 =====
+export_if_set lastfm_api_key LASTFM_API_KEY
+export_if_set lastfm_user LASTFM_USER
+export_if_set lastfm_base_url LASTFM_BASE_URL
+export_if_set bilibili_cookie BILIBILI_COOKIE
+export_if_set navidrome_url NAVIDROME_URL
+export_if_set navidrome_user NAVIDROME_USER
+export_if_set navidrome_password NAVIDROME_PASSWORD
+export_if_set navidrome_format NAVIDROME_FORMAT
+export_if_set speaker_entity TV_SPEAKER_ENTITY
+export_if_set speaker_service TV_SPEAKER_SERVICE
+export_if_set public_base_url PUBLIC_BASE_URL
+export_if_set itunes_country ITUNES_COUNTRY
+export_if_set itunes_base_url ITUNES_BASE_URL
+
+# bool 需要显式转成 1/0：应用里用 !== '0' 判断，不接受 "false"
+BILI_ENABLED="$(node -e "try{const o=require('/data/options.json');process.stdout.write(o.bilibili_enabled===false?'0':'1')}catch(e){process.stdout.write('1')}")"
+export BILIBILI_ENABLED="$BILI_ENABLED"
 
 # 数据落在 add-on 持久目录，纳入 HA 快照（含每日备份 /data/backup）
 export DB_PATH="/data/auto-board.db"

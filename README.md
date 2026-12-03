@@ -29,36 +29,22 @@
 
 | 配置项 | 说明 |
 | --- | --- |
-| `gateway_url` | 极客版网关地址；**留空则从米家云端自动获取** |
-| `mijia_auth_json` | 扫码授权得到的 `mijia-auth.json` 内容，粘贴一次即可免输登录码 |
-| `mijia_gateway_did` | 中枢网关 DID，默认 `1184711570` |
-| `board_token` | 主看板访问令牌；留空则每次启动随机生成并打印到日志，建议固定 |
-| `ha_url` / `ha_token` | 长期令牌直连；留空自动使用 Supervisor 注入 |
-
-配置 `mijia_auth_json` 后，应用每 60 秒自动取一次性登录码并重连，**不需要再手动输入登录码**；自动取码失败时仍可在看板黄条手动输码兜底。
-
-### 电视看板 `/tv`
-
-| 配置项 | 说明 |
-| --- | --- |
-| `tv_token` | TV 页面只读令牌；设置后电视首次访问需带 `?token=xxx` |
-| `tv_refresh_sec` | 页面自动刷新秒数，默认 60 |
-| `ticktick_token` | 滴答清单开放平台 access token（拉取今日任务） |
-
-### 音乐与播放
-
-| 配置项 | 说明 |
-| --- | --- |
-| `lastfm_api_key` / `lastfm_user` | Last.fm 听歌记录与每日推荐；两项都填才启用 |
-| `lastfm_base_url` | Last.fm 反代地址，国内访问不稳定时使用 |
-| `bilibili_enabled` | B 站音源，默认开启 |
-| `bilibili_cookie` | 可选，浏览器复制的完整 cookie，提高搜索成功率 |
+| `mijia_auth_json` | 扫码授权得到的 `mijia-auth.json` 内容，粘贴一次即可 |
+| `board_token` | 主看板访问令牌；不设则每次启动随机生成，需从日志复制 |
+| `tv_token` | 电视看板只读令牌；不设则局域网内免鉴权 |
+| `ticktick_token` | 滴答清单开放平台 access token（今日任务） |
+| `lastfm_api_key` / `lastfm_user` | Last.fm 每日推荐，两项都填才启用 |
 | `navidrome_url` / `navidrome_user` / `navidrome_password` | 极空间 Navidrome 本地音乐库 |
-| `navidrome_format` | 推给音箱的转码格式，默认 `mp3`，由 Navidrome 把 flac 转码 |
-| `speaker_entity` | 播放用的 HA 音箱实体，如 `media_player.xiaoai_speaker`；留空则不显示播放按钮 |
+| `speaker_entity` | 播放用的 HA 音箱实体；留空则不显示播放按钮 |
 | `speaker_service` | HA 播放服务，默认 `media_player.play_media`；小爱可改 `xiaomi_miot.play_url` |
-| `public_base_url` | 音箱访问 auto-board 的地址，如 `http://192.168.1.10:3423` |
-| `itunes_country` / `itunes_base_url` | iTunes 试听地区与反代地址 |
+| `public_base_url` | 音箱访问应用的内网地址，电视经 HA 面板内嵌打开时必填 |
+
+以下项由应用自动处理，不再出现在配置页：
+
+- **网关地址**：云端 `miIO.get_autowebconfig_url` 自动发现
+- **登录码**：每 60 秒自动取码重连，无需手动输入
+- **HA 地址与令牌**：由 Supervisor 自动注入
+- 其余默认值：刷新间隔 60s、Last.fm/iTunes 官方地址、B 站音源开启、Navidrome 转码 `mp3`、网关 DID。配置 `mijia_auth_json` 后自动登录才会生效；取码失败时仍可在看板黄条手动输码兜底。
 
 ## 电视端使用
 

@@ -1,5 +1,5 @@
 name: auto-board
-version: 0.3.2
+version: 0.3.3
 slug: auto_board
 description: 米家极客版 + Home Assistant 双源自动化看板，含电视端「智能看板」（滴答任务、设备建议、每日推荐歌曲）
 arch:
@@ -8,6 +8,9 @@ arch:
 startup: services
 boot: auto
 init: false
+# 允许访问 Home Assistant API（Supervisor 代理 /core + WebSocket），
+# 这样不填直连地址也能自动采集 HA 数据
+homeassistant_api: true
 # 不使用 ingress：Next.js 静态资源是根绝对路径（/_next/...），
 # 经 ingress 的 /api/hassio_ingress/<token>/ 子路径访问会 404 白屏。
 # 改为直连端口 + webui 按钮；如需侧边栏入口，用 panel_custom 指向同一地址。

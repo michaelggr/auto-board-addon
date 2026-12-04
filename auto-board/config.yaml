@@ -1,5 +1,5 @@
 name: auto-board
-version: 0.3.8
+version: 0.3.9
 slug: auto_board
 description: 米家极客版 + Home Assistant 双源自动化看板，含电视端「智能看板」（滴答任务、设备建议、每日推荐歌曲）
 arch:
